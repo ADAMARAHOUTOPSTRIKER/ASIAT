@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LÓNG 龍 — Haute Cuisine Chinoise</title>
+<meta name="description" content="LÓNG 龍 — restaurant chinois d'exception. Le feu, le wok, la soie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@200;300;400;500&family=Noto+Serif+SC:wght@300;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#040404;
+    --coal:#0b0a0a;
+    --red:#ff1f39;
+    --red-soft:#ff4d61;
+    --red-dim:rgba(255,31,57,.55);
+    --bone:#efe6da;
+    --bone-dim:rgba(239,230,218,.55);
+    --serif:"Cormorant Garamond",serif;
+    --sans:"Jost",sans-serif;
+    --sc:"Noto Serif SC",serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--black);
+    color:var(--bone);
+    font-family:var(--sans);
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--red);color:#fff}
+  ::-webkit-scrollbar{width:9px}
+  ::-webkit-scrollbar-track{background:var(--black)}
+  ::-webkit-scrollbar-thumb{background:#2a1216;border-radius:9px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--red-dim)}
+
+  .neon{
+    color:#fff;
+    text-shadow:
+      0 0 6px rgba(255,255,255,.35),
+      0 0 14px var(--red),
+      0 0 38px var(--red),
+      0 0 80px rgba(255,31,57,.55);
+  }
+  .neon-soft{
+    color:var(--red-soft);
+    text-shadow:0 0 10px rgba(255,31,57,.65),0 0 32px rgba(255,31,57,.35);
+  }
+
+  /* ---------- Loader ---------- */
+  #loader{
+    position:fixed;inset:0;z-index:100;
+    background:var(--black);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+    transition:opacity .9s ease,visibility .9s;
+  }
+  #loader.done{opacity:0;visibility:hidden}
+  #loader .ideo{
+    font-family:var(--sc);font-weight:300;font-size:96px;line-height:1;
+    animation:breathe 2.2s ease-in-out infinite;
+  }
+  @keyframes breathe{0%,100%{opacity:.55;filter:blur(.4px)}50%{opacity:1;filter:blur(0)}}
+  #loader .bar{width:210px;height:1px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+  #loader .bar i{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:var(--red);box-shadow:0 0 12px var(--red);transition:transform .2s}
+  #loader .pct{font-size:11px;letter-spacing:.5em;color:var(--bone-dim);text-transform:uppercase}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:26px 46px;
+    background:linear-gradient(180deg,rgba(4,4,4,.82),transparent);
+    transition:padding .4s;
+  }
+  nav .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+  nav .brand .ideo{font-family:var(--sc);font-size:26px}
+  nav .brand .word{font-family:var(--serif);font-size:22px;letter-spacing:.34em;color:var(--bone)}
+  nav .links{display:flex;gap:36px;align-items:center}
+  nav .links a{
+    color:var(--bone-dim);text-decoration:none;font-size:11px;
+    letter-spacing:.32em;text-transform:uppercase;transition:color .3s,text-shadow .3s;
+  }
+  nav .links a:hover{color:#fff;text-shadow:0 0 12px var(--red)}
+  nav .cta{
+    border:1px solid var(--red-dim);padding:11px 26px;border-radius:2px;
+    color:#fff !important;box-shadow:inset 0 0 18px rgba(255,31,57,.12),0 0 18px rgba(255,31,57,.18);
+  }
+  nav .cta:hover{background:rgba(255,31,57,.14);box-shadow:0 0 28px rgba(255,31,57,.45)}
+
+  /* ---------- Scroll cinema ---------- */
+  #cinema{height:640vh;position:relative}
+  #stage{position:sticky;top:0;height:100vh;overflow:hidden}
+  #film{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #stage .vignette{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(4,4,4,.72) 100%),
+      linear-gradient(180deg,rgba(4,4,4,.55) 0%,transparent 22%,transparent 76%,rgba(4,4,4,.88) 100%);
+  }
+  .grain{
+    position:absolute;inset:-60%;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+    animation:grain 7s steps(10) infinite;
+  }
+  @keyframes grain{
+    0%,100%{transform:translate(0,0)}10%{transform:translate(-4%,-6%)}30%{transform:translate(5%,3%)}
+    50%{transform:translate(-6%,4%)}70%{transform:translate(3%,-5%)}90%{transform:translate(-3%,6%)}
+  }
+
+  /* Overlay chapters */
+  .chapter{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    pointer-events:none;opacity:0;transition:opacity .12s linear;
+    padding:0 6vw;
+  }
+  .chapter .inner{max-width:760px;text-align:center}
+  .kicker{
+    font-size:11px;letter-spacing:.6em;text-transform:uppercase;
+    color:var(--red-soft);text-shadow:0 0 14px rgba(255,31,57,.6);
+    margin-bottom:22px;
+  }
+  h1.title{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(54px,9vw,124px);line-height:.95;letter-spacing:.06em;
+  }
+  h1.title .ideo{font-family:var(--sc);font-weight:300;font-size:.82em;vertical-align:-2%;margin-right:.18em}
+  .tagline{
+    margin-top:26px;font-family:var(--serif);font-style:italic;
+    font-size:clamp(17px,2vw,24px);color:var(--bone-dim);letter-spacing:.08em;
+  }
+  .scrollhint{
+    position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+    font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:var(--bone-dim);
+    display:flex;flex-direction:column;align-items:center;gap:14px;
+  }
+  .scrollhint::after{
+    content:"";width:1px;height:52px;
+    background:linear-gradient(180deg,var(--red),transparent);
+    box-shadow:0 0 8px var(--red);
+    animation:drip 1.8s ease-in-out infinite;
+  }
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  .chapter.side .inner{
+    max-width:470px;text-align:left;
+    padding:44px 42px;border-radius:3px;
+    background:linear-gradient(160deg,rgba(4,4,4,.78),rgba(4,4,4,.55));
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border:1px solid rgba(255,31,57,.16);
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.9);
+  }
+  .chapter.side.left{justify-content:flex-start;padding-left:9vw}
+  .chapter.side.right{justify-content:flex-end;padding-right:9vw}
+  .chapter h2{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(34px,4.4vw,58px);line-height:1.04;letter-spacing:.04em;margin-bottom:18px;
+  }
+  .chapter p{font-size:15px;line-height:1.85;color:var(--bone-dim);letter-spacing:.04em}
+  .rule{width:64px;height:1px;background:var(--red);box-shadow:0 0 10px var(--red);margin-bottom:26px}
+
+  /* Ingredient callouts on final frame */
+  #ingredients-overlay{transition:opacity .25s linear}
+  #ingredients-overlay .head{
+    position:absolute;top:12vh;left:0;right:0;text-align:center;
+    background:radial-gradient(60% 130% at 50% 50%,rgba(4,4,4,.66),transparent 75%);
+    padding:22px 0;
+  }
+  #ingredients-overlay .head .kicker{margin-bottom:12px}
+  #ingredients-overlay .head h2{
+    font-family:var(--serif);font-weight:500;font-size:clamp(30px,4vw,52px);letter-spacing:.06em;
+  }
+  .callout{
+    position:absolute;max-width:250px;
+    padding:18px 20px;border-radius:3px;
+    background:linear-gradient(160deg,rgba(4,4,4,.72),rgba(4,4,4,.45));
+    backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+    border:1px solid rgba(255,31,57,.18);
+    opacity:0;transform:translateY(14px);
+    transition:opacity .6s ease,transform .6s ease;
+  }
+  #ingredients-overlay.live .callout{opacity:1;transform:translateY(0)}
+  .callout .dot{
+    width:9px;height:9px;border-radius:50%;background:#fff;
+    box-shadow:0 0 8px #fff,0 0 18px var(--red),0 0 34px var(--red);
+    margin-bottom:12px;
+  }
+  .callout .line{
+    height:1px;background:linear-gradient(90deg,var(--red),transparent);
+    box-shadow:0 0 6px rgba(255,31,57,.7);margin-bottom:14px;
+  }
+  .callout h3{
+    font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.08em;color:#fff;
+    text-shadow:0 0 12px rgba(255,31,57,.55);margin-bottom:6px;
+  }
+  .callout p{font-size:12.5px;line-height:1.7;color:var(--bone-dim);letter-spacing:.05em}
+  .callout.c1{left:6vw;top:24vh}
+  .callout.c2{right:6vw;top:28vh}
+  .callout.c3{left:7vw;bottom:16vh}
+  .callout.c4{right:7vw;bottom:14vh}
+  #ingredients-overlay.live .c1{transition-delay:.05s}
+  #ingredients-overlay.live .c2{transition-delay:.25s}
+  #ingredients-overlay.live .c3{transition-delay:.45s}
+  #ingredients-overlay.live .c4{transition-delay:.65s}
+
+  /* ---------- Sections after the film ---------- */
+  section.block{position:relative;padding:140px 8vw;background:var(--black)}
+  .sec-head{text-align:center;margin-bottom:90px}
+  .sec-head .kicker{margin-bottom:16px}
+  .sec-head h2{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(38px,5vw,64px);letter-spacing:.06em;
+  }
+  .sec-head .ideo{font-family:var(--sc);font-weight:300;color:var(--red-soft);text-shadow:0 0 18px rgba(255,31,57,.5)}
+
+  /* Menu */
+  #menu{background:linear-gradient(180deg,var(--black),#070405 50%,var(--black))}
+  .menu-grid{
+    max-width:1060px;margin:0 auto;
+    display:grid;grid-template-columns:1fr 1fr;column-gap:90px;row-gap:8px;
+  }
+  .menu-col h3{
+    font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--red-soft);
+    text-shadow:0 0 12px rgba(255,31,57,.5);
+    margin:38px 0 26px;
+  }
+  .menu-col h3:first-child{margin-top:0}
+  .dish{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+  .dish .name{font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:.04em;white-space:nowrap}
+  .dish .dots{flex:1;border-bottom:1px dotted rgba(239,230,218,.22);transform:translateY(-4px)}
+  .dish .price{font-size:14px;letter-spacing:.14em;color:var(--red-soft)}
+  .dish .desc{display:block;width:100%}
+  .dish{flex-wrap:wrap}
+  .dish .desc{font-size:12.5px;color:var(--bone-dim);letter-spacing:.05em;line-height:1.6;margin-top:2px}
+
+  /* Réservation + carte */
+  #reserver{background:var(--black)}
+  .res-grid{
+    max-width:1180px;margin:0 auto;
+    display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:stretch;
+  }
+  .res-card{
+    border:1px solid rgba(255,31,57,.28);border-radius:3px;
+    background:linear-gradient(160deg,rgba(255,31,57,.05),rgba(4,4,4,.6) 55%);
+    box-shadow:inset 0 0 40px rgba(255,31,57,.05),0 0 60px rgba(255,31,57,.07);
+    padding:52px 48px;
+  }
+  .res-card h3{
+    font-family:var(--serif);font-weight:500;font-size:34px;letter-spacing:.05em;margin-bottom:8px;
+  }
+  .res-card .sub{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--bone-dim);margin-bottom:36px}
+  .field{margin-bottom:22px}
+  .field label{display:block;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--bone-dim);margin-bottom:9px}
+  .field input,.field select{
+    width:100%;background:transparent;border:none;border-bottom:1px solid rgba(239,230,218,.25);
+    color:var(--bone);font-family:var(--sans);font-weight:300;font-size:16px;letter-spacing:.05em;
+    padding:9px 2px;outline:none;transition:border-color .3s,box-shadow .3s;
+    border-radius:0;color-scheme:dark;
+  }
+  .field input:focus,.field select:focus{border-color:var(--red);box-shadow:0 8px 18px -12px var(--red)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .btn-neon{
+    display:inline-block;width:100%;margin-top:14px;cursor:pointer;
+    background:transparent;border:1px solid var(--red);border-radius:2px;
+    color:#fff;font-family:var(--sans);font-size:12px;letter-spacing:.45em;text-transform:uppercase;
+    padding:18px 10px 18px 14px;
+    box-shadow:inset 0 0 24px rgba(255,31,57,.15),0 0 22px rgba(255,31,57,.25);
+    text-shadow:0 0 10px var(--red);
+    transition:background .3s,box-shadow .3s;
+  }
+  .btn-neon:hover{background:rgba(255,31,57,.16);box-shadow:inset 0 0 30px rgba(255,31,57,.3),0 0 44px rgba(255,31,57,.5)}
+  .res-note{margin-top:22px;font-size:11.5px;letter-spacing:.08em;color:var(--bone-dim);line-height:1.7}
+  .res-note b{color:var(--red-soft);font-weight:400}
+
+  .map-wrap{
+    position:relative;border:1px solid rgba(255,31,57,.28);border-radius:3px;overflow:hidden;
+    box-shadow:0 0 60px rgba(255,31,57,.07);min-height:520px;
+    display:flex;flex-direction:column;
+  }
+  .map-wrap iframe{
+    flex:1;width:100%;border:0;min-height:430px;
+    filter:invert(90%) hue-rotate(180deg) saturate(.35) brightness(.92) contrast(1.05);
+  }
+  .map-bar{
+    display:flex;justify-content:space-between;align-items:center;gap:18px;
+    padding:20px 26px;background:#070505;border-top:1px solid rgba(255,31,57,.22);
+  }
+  .map-bar .addr{font-size:12.5px;letter-spacing:.14em;color:var(--bone-dim);text-transform:uppercase}
+  .map-bar .addr b{display:block;color:var(--bone);font-weight:400;letter-spacing:.2em;margin-bottom:3px}
+  .map-bar a{
+    font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;
+    color:var(--red-soft);white-space:nowrap;text-shadow:0 0 10px rgba(255,31,57,.5);
+  }
+  .map-bar a:hover{color:#fff}
+
+  footer{
+    padding:70px 8vw 46px;text-align:center;
+    border-top:1px solid rgba(255,31,57,.14);background:#030303;
+  }
+  footer .ideo{font-family:var(--sc);font-size:40px;display:block;margin-bottom:18px}
+  footer .word{font-family:var(--serif);letter-spacing:.5em;font-size:15px;color:var(--bone-dim)}
+  footer .fine{margin-top:26px;font-size:10.5px;letter-spacing:.22em;color:rgba(239,230,218,.32);text-transform:uppercase}
+  footer .fine span{color:var(--red-dim)}
+
+  @media (max-width:900px){
+    nav{padding:18px 20px}
+    nav .links a:not(.cta){display:none}
+    .menu-grid{grid-template-columns:1fr;row-gap:0}
+    .res-grid{grid-template-columns:1fr}
+    .callout{max-width:170px}
+    .callout h3{font-size:17px}
+    .callout p{font-size:11px}
+    .callout.c1{top:20vh}.callout.c2{top:48vh}
+    .chapter.side.left,.chapter.side.right{padding-left:8vw;padding-right:8vw}
+    section.block{padding:90px 7vw}
+    .res-card{padding:38px 26px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="ideo neon">龍</div>
+  <div class="bar"><i id="loadbar"></i></div>
+  <div class="pct" id="loadpct">0%</div>
+</div>
+
+<!-- Nav -->
+<nav>
+  <a class="brand" href="#top">
+    <span class="ideo neon-soft">龍</span>
+    <span class="word">LÓNG</span>
+  </a>
+  <div class="links">
+    <a href="#menu">Menu</a>
+    <a href="#reserver">Contact</a>
+    <a class="cta" href="#reserver">Réserver</a>
+  </div>
+</nav>
+
+<!-- Scroll cinema -->
+<div id="cinema" data-frames="139">
+  <div id="stage">
+    <canvas id="film"></canvas>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+
+    <!-- Chapter 1 : hero -->
+    <div class="chapter" id="ch-hero">
+      <div class="inner">
+        <div class="kicker">Haute cuisine chinoise · Casablanca</div>
+        <h1 class="title neon"><span class="ideo">龍</span>LÓNG</h1>
+        <p class="tagline">Le feu. Le wok. La soie.</p>
+      </div>
+      <div class="scrollhint">Descendre</div>
+    </div>
+
+    <!-- Chapter 2 : la salle -->
+    <div class="chapter side left" id="ch-salle">
+      <div class="inner">
+        <div class="rule"></div>
+        <h2>Une salle,<br>comme un <span class="neon-soft">écrin</span></h2>
+        <p>Bois sombre, moucharabiehs de Suzhou, lanternes de papier. On y parle bas, on y mange somptueusement. Chaque table est une loge avec vue sur le feu.</p>
+      </div>
+    </div>
+
+    <!-- Chapter 3 : le feu -->
+    <div class="chapter side right" id="ch-feu">
+      <div class="inner">
+        <div class="rule"></div>
+        <h2>Le théâtre<br>du <span class="neon-soft">feu</span></h2>
+        <p>En cuisine ouverte, nos maîtres wok travaillent à la flamme nue, à plus de 300&nbsp;degrés. Le <em>wok&nbsp;hei</em> — le souffle du wok — ne s'apprend pas en école. Il se transmet.</p>
+      </div>
+    </div>
+
+    <!-- Chapter 4 : ingredients on the last frame -->
+    <div class="chapter" id="ingredients-overlay">
+      <div class="head">
+        <div class="kicker">L'instant suspendu</div>
+        <h2 class="neon">L'anatomie d'un wok</h2>
+      </div>
+      <div class="callout c1">
+        <div class="dot"></div><div class="line"></div>
+        <h3>Pak choï</h3>
+        <p>Cueilli du matin, saisi douze secondes. Croquant intact, glacé au gingembre.</p>
+      </div>
+      <div class="callout c2">
+        <div class="dot"></div><div class="line" style="background:linear-gradient(270deg,var(--red),transparent)"></div>
+        <h3>Crevettes tigrées</h3>
+        <p>Sauvages, nacrées à cœur, flambées au vin jaune de Shaoxing.</p>
+      </div>
+      <div class="callout c3">
+        <div class="dot"></div><div class="line"></div>
+        <h3>Nouilles impériales</h3>
+        <p>Tirées à la main chaque matin, dorées à la flamme. Notre signature depuis toujours.</p>
+      </div>
+      <div class="callout c4">
+        <div class="dot"></div><div class="line" style="background:linear-gradient(270deg,var(--red),transparent)"></div>
+        <h3>Chou napa</h3>
+        <p>Caramélisé au wok, relevé d'huile de sésame noir et d'un trait de soja vieilli.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Menu -->
+<section class="block" id="menu">
+  <div class="sec-head">
+    <div class="kicker">La carte</div>
+    <h2><span class="ideo">食</span> &nbsp;Les signatures</h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-col">
+      <h3>Pour commencer</h3>
+      <div class="dish">
+        <span class="name">Dim sum de homard</span><span class="dots"></span><span class="price">180</span>
+        <span class="desc">Pâte de cristal, homard bleu, caviar de gingembre.</span>
+      </div>
+      <div class="dish">
+        <span class="name">Canard laqué impérial</span><span class="dots"></span><span class="price">220</span>
+        <span class="desc">48 heures de laque, crêpes de riz, sauce hoisin maison.</span>
+      </div>
+      <div class="dish">
+        <span class="name">Soupe de wonton noire</span><span class="dots"></span><span class="price">140</span>
+        <span class="desc">Bouillon de 12 heures, encre de seiche, porc ibérique.</span>
+      </div>
+      <h3>Le wok</h3>
+      <div class="dish">
+        <span class="name">Nouilles du Dragon</span><span class="dots"></span><span class="price">190</span>
+        <span class="desc">Notre plat totem — nouilles tirées main, crevettes tigrées, wok hei.</span>
+      </div>
+      <div class="dish">
+        <span class="name">Bœuf sauté à la flamme</span><span class="dots"></span><span class="price">260</span>
+        <span class="desc">Wagyu grade 7, poivre de Sichuan, oignons brûlés.</span>
+      </div>
+    </div>
+    <div class="menu-col">
+      <h3>Grandes pièces</h3>
+      <div class="dish">
+        <span class="name">Poisson entier « feu &amp; soie »</span><span class="dots"></span><span class="price">320</span>
+        <span class="desc">Bar de ligne vapeur, huile fumante versée en salle.</span>
+      </div>
+      <div class="dish">
+        <span class="name">Poulet du mendiant</span><span class="dots"></span><span class="price">280</span>
+        <span class="desc">Cuit en croûte d'argile, cassée devant vous. Sur commande, 24 h.</span>
+      </div>
+      <h3>Douceurs</h3>
+      <div class="dish">
+        <span class="name">Perles de mangue &amp; sésame</span><span class="dots"></span><span class="price">95</span>
+        <span class="desc">Tapioca, lait de coco brûlé, tuile de sésame noir.</span>
+      </div>
+      <div class="dish">
+        <span class="name">Thé glacé au chrysanthème</span><span class="dots"></span><span class="price">70</span>
+        <span class="desc">Fleurs entières, miel de litchi, gelée d'osmanthus.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Réservation + carte -->
+<section class="block" id="reserver">
+  <div class="sec-head">
+    <div class="kicker">Nous rejoindre</div>
+    <h2><span class="ideo">預</span> &nbsp;Réserver une table</h2>
+  </div>
+  <div class="res-grid">
+    <div class="res-card">
+      <h3>Réservation</h3>
+      <div class="sub">Réponse sous une heure, tous les jours</div>
+      <form onsubmit="return reserve(event)">
+        <div class="field">
+          <label>Nom</label>
+          <input type="text" name="nom" placeholder="Votre nom" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Date</label>
+            <input type="date" name="date" required>
+          </div>
+          <div class="field">
+            <label>Heure</label>
+            <select name="heure" required>
+              <option>19:00</option><option>19:30</option><option>20:00</option>
+              <option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Convives</label>
+            <select name="convives">
+              <option>2 personnes</option><option>3 personnes</option><option>4 personnes</option>
+              <option>5 personnes</option><option>6 personnes</option><option>Table du Dragon (8+)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Téléphone</label>
+            <input type="tel" name="tel" placeholder="+212 ..." required>
+          </div>
+        </div>
+        <button class="btn-neon" type="submit">Demander une table</button>
+      </form>
+      <p class="res-note">Ou par téléphone : <b>+212 5 22 00 00 00</b><br>Dîner uniquement · mardi — dimanche · 19h — minuit</p>
+    </div>
+    <div class="map-wrap">
+      <iframe
+        title="Plan d'accès LÓNG"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Boulevard%20de%20la%20Corniche%2C%20Casablanca&z=15&output=embed">
+      </iframe>
+      <div class="map-bar">
+        <div class="addr"><b>LÓNG 龍</b>Boulevard de la Corniche, Aïn Diab — Casablanca</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Boulevard+de+la+Corniche+Casablanca" target="_blank" rel="noopener">Itinéraire ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="ideo neon-soft">龍</span>
+  <div class="word">LÓNG — HAUTE CUISINE CHINOISE</div>
+  <div class="fine">© 2026 Lóng · Casablanca &nbsp;<span>·</span>&nbsp; Le feu, le wok, la soie</div>
+</footer>
+
+<script>
+(function(){
+  var FRAME_COUNT = 139;
+  var HOLD = 0.78;               // portion of the scroll used to play frames; the rest holds the last frame
+  var cinema = document.getElementById('cinema');
+  var canvas = document.getElementById('film');
+  var ctx = canvas.getContext('2d');
+  var loadbar = document.getElementById('loadbar');
+  var loadpct = document.getElementById('loadpct');
+  var loader = document.getElementById('loader');
+
+  var chHero = document.getElementById('ch-hero');
+  var chSalle = document.getElementById('ch-salle');
+  var chFeu = document.getElementById('ch-feu');
+  var chIng = document.getElementById('ingredients-overlay');
+
+  var frames = new Array(FRAME_COUNT);
+  var loaded = 0, currentFrame = -1, started = false;
+
+  function src(i){ return 'frames/frame_' + String(i+1).padStart(3,'0') + '.jpg'; }
+
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+    currentFrame = -1;
+    render();
+  }
+
+  function draw(img){
+    if(!img || !img.complete || !img.naturalWidth) return;
+    var cw = canvas.width, chh = canvas.height;
+    var iw = img.naturalWidth, ih = img.naturalHeight;
+    var s = Math.max(cw/iw, chh/ih);
+    var dw = iw*s, dh = ih*s;
+    ctx.drawImage(img, (cw-dw)/2, (chh-dh)/2, dw, dh);
+  }
+
+  function progress(){
+    var r = cinema.getBoundingClientRect();
+    var total = r.height - innerHeight;
+    if(total <= 0) return 0;
+    return Math.min(1, Math.max(0, -r.top / total));
+  }
+
+  // Fade helper: 1 inside [a,b], easing over `f` at each edge
+  function window01(p,a,b,f){
+    if(p < a || p > b) return 0;
+    if(p < a+f) return (p-a)/f;
+    if(p > b-f) return (b-p)/f;
+    return 1;
+  }
+
+  function render(){
+    var p = progress();
+    var fp = Math.min(p / HOLD, 1);
+    var idx = Math.min(FRAME_COUNT-1, Math.round(fp * (FRAME_COUNT-1)));
+    // fall back to the nearest loaded frame
+    var j = idx;
+    while(j >= 0 && !(frames[j] && frames[j].complete)) j--;
+    if(j >= 0 && j !== currentFrame){ draw(frames[j]); currentFrame = j; }
+
+    chHero.style.opacity = window01(p, 0, .16, .05);
+    chSalle.style.opacity = window01(p, .20, .38, .05);
+    chFeu.style.opacity  = window01(p, .44, .62, .05);
+    var ing = window01(p, HOLD - .03, 9, .04); // holds until the film section scrolls away
+    chIng.style.opacity = ing;
+    chIng.classList.toggle('live', ing > .5);
+  }
+
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){ ticking = false; render(); });
+  }
+
+  function begin(){
+    if(started) return;
+    started = true;
+    loader.classList.add('done');
+    resize();
+  }
+
+  // Preload: first frame immediately, then all, updating the progress bar
+  for(let i=0;i<FRAME_COUNT;i++){
+    var im = new Image();
+    im.decoding = 'async';
+    im.onload = im.onerror = function(){
+      loaded++;
+      var pc = Math.round(loaded/FRAME_COUNT*100);
+      loadbar.style.transform = 'scaleX(' + (loaded/FRAME_COUNT) + ')';
+      loadpct.textContent = pc + '%';
+      if(loaded === 1) resize();
+      if(pc >= 100) begin();
+    };
+    im.src = src(i);
+    frames[i] = im;
+  }
+  // Safety: never trap the visitor on the loader
+  setTimeout(begin, 12000);
+
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', resize);
+})();
+
+function reserve(e){
+  e.preventDefault();
+  var btn = e.target.querySelector('.btn-neon');
+  btn.textContent = 'Demande envoyée ✦';
+  btn.style.background = 'rgba(255,31,57,.2)';
+  return false;
+}
+</script>
+</body>
+</html>
